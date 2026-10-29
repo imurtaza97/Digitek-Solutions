@@ -1,0 +1,22 @@
+{
+  "name": "@digitek/database",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w"
+  },
+  "dependencies": {
+    "@digitek/shared": "*",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^18.0.9",
+    "mongoose": "^8.8.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

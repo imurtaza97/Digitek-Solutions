@@ -1,0 +1,426 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { ArrowLeft, Plus, Trash2, Loader2, Save } from 'lucide-react';
+
+interface CategoryOption {
+  _id: string;
+  name: string;
+  pillar: string;
+}
+
+export default function NewProductPage() {
+  const router = useRouter();
+  const [categories, setCategories] = useState<CategoryOption[]>([]);
+  const [loadingCategories, setLoadingCategories] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
+
+  const [formData, setFormData] = useState({
+    name: '',
+    slug: '',
+    sku: '',
+    categoryId: '',
+    sellingPrice: '' as string | number,
+    showPricePublicly: true,
+    availabilityStatus: 'IN_STOCK',
+    shortDescription: '',
+    detailedDescription: '',
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1588508065123-287b28e013da?auto=format&fit=crop&w=800&q=80',
+        fileId: 'prod_default',
+        altText: '',
+      },
+    ],
+    specifications: [
+      { key: 'Warranty', value: '1 Year Digitek Solutions On-Site Warranty' },
+    ],
+    isFeatured: false,
+    isPublished: true,
+  });
+
+  useEffect(() => {
+    async function loadCategories() {
+      try {
+        const res = await fetch('/api/admin/categories');
+        const data = await res.json();
+        const productCats = data.filter((c: { type: string }) => c.type === 'PRODUCT');
+        setCategories(productCats);
+        if (productCats.length > 0) {
+          setFormData((prev) => ({ ...prev, categoryId: productCats[0]._id }));
+        }
+      } catch (e) {
+        console.error(e);
+      } finally {
+        setLoadingCategories(false);
+      }
+    }
+    loadCategories();
+  }, []);
+
+  function handleNameChange(val: string) {
+    const generatedSlug = val
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9\s-]/g, '')
+      .replace(/\s+/g, '-');
+    setFormData((prev) => ({
+      ...prev,
+      name: val,
+      slug: generatedSlug,
+    }));
+  }
+
+  function addSpecification() {
+    setFormData((prev) => ({
+      ...prev,
+      specifications: [...prev.specifications, { key: '', value: '' }],
+    }));
+  }
+
+  function updateSpecification(index: number, field: 'key' | 'value', val: string) {
+    const updated = [...formData.specifications];
+    updated[index][field] = val;
+    setFormData((prev) => ({ ...prev, specifications: updated }));
+  }
+
+  function removeSpecification(index: number) {
+    setFormData((prev) => ({
+      ...prev,
+      specifications: prev.specifications.filter((_, i) => i !== index),
+    }));
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setSubmitting(true);
+    setError('');
+
+    try {
+      const payload = {
+        ...formData,
+        sellingPrice: formData.sellingPrice ? Number(formData.sellingPrice) : null,
+        specifications: formData.specifications.filter((s) => s.key && s.value),
+      };
+
+      const res = await fetch('/api/admin/products', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Failed to create product');
+      }
+
+      router.push('/dashboard/products');
+      router.refresh();
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Error creating product');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <div className="max-w-4xl space-y-6">
+      <div className="flex items-center gap-3">
+        <Link
+          href="/dashboard/products"
+          className="p-2 rounded-lg bg-white border border-zinc-200 text-zinc-600 hover:text-zinc-950 transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" />
+        </Link>
+        <div>
+          <h1 className="text-2xl font-bold text-zinc-950">Add New Product</h1>
+          <p className="text-xs text-zinc-500">
+            List a laptop, computer desktop, component, or CCTV equipment in the catalogue
+          </p>
+        </div>
+      </div>
+
+      <div className="bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 shadow-xs">
+        {error && (
+          <div className="mb-6 p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                Product Name <span className="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                required
+                value={formData.name}
+                onChange={(e) => handleNameChange(e.target.value)}
+                placeholder="e.g. HP Pavilion 15 Core i5 Laptop"
+                className="w-full bg-white border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm text-zinc-950 focus:outline-none focus:ring-2 focus:ring-zinc-950"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                SKU / Model Code <span className="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                required
+                value={formData.sku}
+                onChange={(e) =>
+                  setFormData({ ...formData, sku: e.target.value.toUpperCase() })
+                }
+                placeholder="HP-PAV-15-I5"
+                className="w-full bg-white border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm text-zinc-950 font-mono uppercase focus:outline-none focus:ring-2 focus:ring-zinc-950"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                URL Slug <span className="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                required
+                value={formData.slug}
+                onChange={(e) =>
+                  setFormData({ ...formData, slug: e.target.value })
+                }
+                placeholder="hp-pavilion-15-core-i5"
+                className="w-full bg-white border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm text-zinc-950 font-mono focus:outline-none focus:ring-2 focus:ring-zinc-950"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                Category <span className="text-rose-500">*</span>
+              </label>
+              {loadingCategories ? (
+                <div className="h-10 bg-zinc-100 rounded-lg animate-pulse" />
+              ) : (
+                <select
+                  value={formData.categoryId}
+                  onChange={(e) =>
+                    setFormData({ ...formData, categoryId: e.target.value })
+                  }
+                  className="w-full bg-white border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm text-zinc-950 focus:outline-none focus:ring-2 focus:ring-zinc-950"
+                >
+                  {categories.map((cat) => (
+                    <option key={cat._id} value={cat._id}>
+                      {cat.name}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                Stock Availability
+              </label>
+              <select
+                value={formData.availabilityStatus}
+                onChange={(e) =>
+                  setFormData({ ...formData, availabilityStatus: e.target.value })
+                }
+                className="w-full bg-white border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm text-zinc-950 focus:outline-none focus:ring-2 focus:ring-zinc-950"
+              >
+                <option value="IN_STOCK">In Stock</option>
+                <option value="AVAILABLE_ON_REQUEST">Available on Request</option>
+                <option value="OUT_OF_STOCK">Out of Stock</option>
+                <option value="DISCONTINUED">Discontinued</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                Selling Price (INR ₹)
+              </label>
+              <input
+                type="number"
+                value={formData.sellingPrice}
+                onChange={(e) =>
+                  setFormData({ ...formData, sellingPrice: e.target.value })
+                }
+                placeholder="42500 (leave blank for Quote on Request)"
+                className="w-full bg-white border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm text-zinc-950 focus:outline-none focus:ring-2 focus:ring-zinc-950"
+              />
+            </div>
+
+            <div className="flex items-center pt-6">
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={formData.showPricePublicly}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      showPricePublicly: e.target.checked,
+                    })
+                  }
+                  className="w-4 h-4 rounded text-zinc-950 focus:ring-zinc-950"
+                />
+                <span className="text-sm font-medium text-zinc-800">
+                  Display Price Publicly
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
+              Short Description (Max 250 characters){' '}
+              <span className="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              required
+              maxLength={250}
+              value={formData.shortDescription}
+              onChange={(e) =>
+                setFormData({ ...formData, shortDescription: e.target.value })
+              }
+              placeholder="e.g. Intel Core i5 12th Gen, 16GB RAM, 512GB SSD, 15.6 FHD Display..."
+              className="w-full bg-white border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm text-zinc-950 focus:outline-none focus:ring-2 focus:ring-zinc-950"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
+              Product Image URL <span className="text-rose-500">*</span>
+            </label>
+            <input
+              type="url"
+              required
+              value={formData.images[0].url}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  images: [{ ...formData.images[0], url: e.target.value }],
+                })
+              }
+              placeholder="https://images.unsplash.com/... or https://ik.imagekit.io/..."
+              className="w-full bg-white border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm text-zinc-950 focus:outline-none focus:ring-2 focus:ring-zinc-950"
+            />
+          </div>
+
+          {/* Dynamic Specifications */}
+          <div className="space-y-3 pt-2">
+            <div className="flex items-center justify-between">
+              <label className="block text-xs font-semibold text-zinc-700">
+                Key Specifications Table
+              </label>
+              <button
+                type="button"
+                onClick={addSpecification}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-900 hover:underline"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Add Spec Row</span>
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              {formData.specifications.map((spec, index) => (
+                <div key={index} className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={spec.key}
+                    onChange={(e) =>
+                      updateSpecification(index, 'key', e.target.value)
+                    }
+                    placeholder="e.g. Processor"
+                    className="w-1/3 bg-white border border-zinc-300 rounded-lg px-3 py-2 text-xs text-zinc-950 focus:outline-none focus:ring-2 focus:ring-zinc-950"
+                  />
+                  <input
+                    type="text"
+                    value={spec.value}
+                    onChange={(e) =>
+                      updateSpecification(index, 'value', e.target.value)
+                    }
+                    placeholder="e.g. Intel Core i5-12400"
+                    className="flex-1 bg-white border border-zinc-300 rounded-lg px-3 py-2 text-xs text-zinc-950 focus:outline-none focus:ring-2 focus:ring-zinc-950"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => removeSpecification(index)}
+                    className="p-2 text-zinc-400 hover:text-rose-500"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-6 pt-2">
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={formData.isFeatured}
+                onChange={(e) =>
+                  setFormData({ ...formData, isFeatured: e.target.checked })
+                }
+                className="w-4 h-4 rounded text-zinc-950 focus:ring-zinc-950"
+              />
+              <span className="text-sm font-medium text-zinc-800">
+                Feature on Homepage
+              </span>
+            </label>
+
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={formData.isPublished}
+                onChange={(e) =>
+                  setFormData({ ...formData, isPublished: e.target.checked })
+                }
+                className="w-4 h-4 rounded text-zinc-950 focus:ring-zinc-950"
+              />
+              <span className="text-sm font-medium text-zinc-800">
+                Publish Immediately (Publicly Visible)
+              </span>
+            </label>
+          </div>
+
+          <div className="pt-4 border-t border-zinc-200 flex justify-end gap-3">
+            <Link
+              href="/dashboard/products"
+              className="px-4 py-2.5 rounded-lg border border-zinc-300 text-zinc-700 text-sm font-medium hover:bg-zinc-50"
+            >
+              Cancel
+            </Link>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="inline-flex items-center gap-2 bg-zinc-950 hover:bg-zinc-800 disabled:opacity-50 text-white text-sm font-medium px-6 py-2.5 rounded-lg shadow-sm"
+            >
+              {submitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Saving...</span>
+                </>
+              ) : (
+                <>
+                  <Save className="w-4 h-4" />
+                  <span>Create Product</span>
+                </>
+              )}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
