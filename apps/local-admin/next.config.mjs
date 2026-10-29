@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   transpilePackages: ['@digitek/shared', '@digitek/database'],
+  serverExternalPackages: ['mongoose', 'bcryptjs'],
   images: {
     remotePatterns: [
       {
