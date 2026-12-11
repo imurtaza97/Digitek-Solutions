@@ -10,10 +10,10 @@
     "dev": "npm run dev --workspace=public-web",
     "admin": "npm run dev --workspace=local-admin",
     "build:packages": "npm run build --workspace=@digitek/shared --workspace=@digitek/database",
-    "build:web": "npm run build:packages && npm run build --workspace=public-web",
-    "build:admin": "npm run build:packages && npm run build --workspace=local-admin",
-    "build": "npm run build:packages && npm run build --workspace=public-web --workspace=local-admin",
-    "seed": "npm run build:packages && node packages/database/dist/seed.js"
+    "build:web": "npm run build --workspace=public-web",
+    "build:admin": "npm run build --workspace=local-admin",
+    "build": "npm run build --workspace=public-web --workspace=local-admin",
+    "seed": "jiti packages/database/src/seed.ts"
   },
   "devDependencies": {
     "typescript": "^5.7.0"
