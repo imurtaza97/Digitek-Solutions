@@ -1,12 +1,13 @@
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
+import { ArrowRight } from 'lucide-react';
 import { getAllServices } from '@/lib/data';
 import { ServiceCard } from '@/components/ServiceCard';
-import { BUSINESS_PILLARS, PillarType } from '@digitek/shared';
+import { BUSINESS_PILLARS } from '@digitek/shared';
 
 export const metadata: Metadata = {
-  title: 'IT Services & Security Solutions in Viramgam',
+  title: 'IT Services & Security Solutions',
   description:
     'Comprehensive IT services: Computer & laptop repairs, structured network cabling, business software engineering, and HD CCTV camera installations.',
 };
@@ -36,17 +37,28 @@ export default async function ServicesPage({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      {/* Page Header */}
-      <div className="max-w-3xl mb-8">
-        <span className="text-xs uppercase tracking-widest text-zinc-500 font-bold block mb-1">
-          Technical Expertise
-        </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-zinc-950 tracking-tight">
-          IT Services & CCTV Solutions
-        </h1>
-        <p className="text-zinc-600 text-base mt-2">
-          Specialized computer repair, hardware diagnostics, enterprise networking, and security camera installations in Viramgam and surrounding Gujarat regions.
-        </p>
+      {/* Page Header with Contact Button */}
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+        <div className="max-w-2xl">
+          <span className="text-xs uppercase tracking-widest text-zinc-500 font-bold block mb-1">
+            Technical Expertise
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-zinc-950 tracking-tight">
+            IT Services & CCTV Solutions
+          </h1>
+          <p className="text-zinc-600 text-base mt-2">
+            Specialized computer repair, hardware diagnostics, enterprise networking, and security camera installations.
+          </p>
+        </div>
+        <div>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white text-sm font-semibold tracking-tight transition-all shadow-sm shrink-0 active:scale-95 group"
+          >
+            <span>Get in Touch</span>
+            <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:translate-x-0.5 transition-transform" />
+          </Link>
+        </div>
       </div>
 
       {/* Pillar Filter Pills */}
@@ -93,6 +105,24 @@ export default async function ServicesPage({
           </Link>
         </div>
       )}
+      {/* Bottom CTA Banner */}
+      <div className="mt-16 bg-zinc-950 text-white rounded-2xl p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+        <div>
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
+            Need a tailored IT or Security consultation?
+          </h2>
+          <p className="text-zinc-400 text-sm mt-1 max-w-xl">
+            Our certified hardware and network engineers are ready to assess your requirements and deliver prompt on-site solutions.
+          </p>
+        </div>
+        <Link
+          href="/contact"
+          className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-white text-zinc-950 hover:bg-zinc-100 text-sm font-semibold tracking-tight transition-all shadow-md shrink-0 active:scale-95 group"
+        >
+          <span>Speak with an Expert</span>
+          <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+        </Link>
+      </div>
     </div>
   );
 }

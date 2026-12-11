@@ -2,12 +2,18 @@ import mongoose, { Schema, Document, Model } from 'mongoose';
 import bcrypt from 'bcryptjs';
 import { IAdmin } from '@digitek/shared';
 
-export interface AdminDocument extends Omit<IAdmin, '_id'>, Document {
+export interface AdminDocument extends Omit<IAdmin, '_id' | 'createdBy'>, Document {
+  createdBy?: mongoose.Types.ObjectId | string | null;
   comparePassword(candidate: string): Promise<boolean>;
 }
 
 const AdminSchema = new Schema<AdminDocument>(
   {
+    fullName: {
+      type: String,
+      trim: true,
+      default: '',
+    },
     username: {
       type: String,
       required: true,
@@ -30,6 +36,11 @@ const AdminSchema = new Schema<AdminDocument>(
       type: String,
       enum: ['ACTIVE', 'DISABLED'],
       default: 'ACTIVE',
+    },
+    createdBy: {
+      type: Schema.Types.ObjectId,
+      ref: 'Admin',
+      default: null,
     },
     lastLoginAt: {
       type: Date,

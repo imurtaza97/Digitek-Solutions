@@ -24,7 +24,12 @@ export async function connectToDatabase(customUri?: string): Promise<typeof mong
   }
 
   if (cached && cached.conn) {
-    return cached.conn;
+    if (cached.conn.connection.readyState === 1) {
+      return cached.conn;
+    }
+    // Stale or disconnected socket: reset cache to reconnect smoothly
+    cached.conn = null;
+    cached.promise = null;
   }
 
   if (!cached) {

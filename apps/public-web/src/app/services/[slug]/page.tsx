@@ -3,9 +3,20 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
-import { ChevronRight, MessageCircle, Phone, CheckCircle2 } from 'lucide-react';
+import {
+  ChevronRight,
+  Phone,
+  CheckCircle2,
+  ShieldCheck,
+  Wrench,
+  Clock,
+  RotateCcw,
+  Mail,
+} from 'lucide-react';
 import { getServiceBySlug } from '@/lib/data';
 import { EnquiryForm } from '@/components/EnquiryForm';
+import { FormattedContent } from '@/components/FormattedContent';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { generateWhatsAppLink } from '@digitek/shared';
 
 export const revalidate = 60;
@@ -27,7 +38,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${service.title} | Digitek Solutions Viramgam`,
+    title: `${service.title} | Digitek Solutions`,
     description: service.shortDescription,
   };
 }
@@ -46,13 +57,13 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
       : 'Service';
 
   const whatsappUrl = generateWhatsAppLink(
-    '919825012345',
+    '917984348018',
     `Hello Digitek Solutions, I would like to enquire about: "${service.title}".`
   );
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      {/* Breadcrumb */}
+      {/* Breadcrumbs */}
       <nav className="flex items-center gap-2 text-xs text-zinc-500 mb-6">
         <Link href="/" className="hover:text-zinc-950 transition-colors">
           Home
@@ -65,12 +76,12 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
         <span className="text-zinc-950 font-medium truncate">{service.title}</span>
       </nav>
 
-      {/* Main Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-        {/* Left 2 Cols: Service Content */}
-        <div className="lg:col-span-2 space-y-8">
+      {/* Main Grid: 7 cols Content | 5 cols Sticky Action Sidebar */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        {/* Left Column: Service Details & Presentation */}
+        <div className="lg:col-span-7 xl:col-span-8 space-y-8">
           <div>
-            <span className="inline-block bg-zinc-100 text-zinc-800 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-md mb-3">
+            <span className="inline-block bg-zinc-100 text-zinc-800 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md mb-3">
               {categoryName}
             </span>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-zinc-950 tracking-tight leading-tight">
@@ -82,86 +93,118 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
           </div>
 
           {/* Cover Image Frame */}
-          <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-zinc-100 border border-zinc-200">
+          <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-zinc-100 border border-zinc-200/80 shadow-xs">
             <Image
               src={service.coverImage.url}
               alt={service.coverImage.altText || service.title}
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 66vw"
+              sizes="(max-width: 1024px) 100vw, 65vw"
               className="object-cover"
             />
           </div>
 
-          {/* Detailed Content */}
-          <div className="prose prose-zinc max-w-none">
-            <div className="whitespace-pre-line text-zinc-700 leading-relaxed text-base space-y-4">
-              {service.detailedDescription}
-            </div>
+          {/* Clean Formatted Detailed Content */}
+          <div className="pt-2">
+            <FormattedContent content={service.detailedDescription} />
           </div>
 
-          {/* Highlights Box */}
-          <div className="p-6 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-3">
+          {/* Service Guarantee & Value Props */}
+          <div className="p-6 rounded-2xl bg-zinc-50 border border-zinc-200/80 space-y-4">
             <h3 className="font-bold text-zinc-950 text-base">
               Why Choose Digitek Solutions for this Service?
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-zinc-700">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>On-site service in Viramgam</span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-zinc-700">
+              <div className="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-zinc-200/70 shadow-2xs">
+                <Wrench className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-semibold text-zinc-900 block text-xs">On-Site & Workshop Support</span>
+                  <span className="text-[11px] text-zinc-500">Pick-up and rapid turnaround available</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Genuine parts & warranty</span>
+              <div className="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-zinc-200/70 shadow-2xs">
+                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-semibold text-zinc-900 block text-xs">100% Genuine Components</span>
+                  <span className="text-[11px] text-zinc-500">Direct distributor sourcing & warranty</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Experienced certified technicians</span>
+              <div className="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-zinc-200/70 shadow-2xs">
+                <Clock className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-semibold text-zinc-900 block text-xs">Fast Diagnostics</span>
+                  <span className="text-[11px] text-zinc-500">Transparent quotes before starting work</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Post-installation support & AMC</span>
+              <div className="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-zinc-200/70 shadow-2xs">
+                <RotateCcw className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-semibold text-zinc-900 block text-xs">Post-Service Warranty & AMC</span>
+                  <span className="text-[11px] text-zinc-500">Ongoing maintenance and technical support</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Right 1 Col: Quick Actions & Enquiry Form */}
-        <div className="space-y-6">
-          {/* Quick Contact Card */}
-          <div className="bg-zinc-950 text-white p-6 rounded-2xl space-y-4">
-            <h3 className="text-lg font-bold">Need Immediate Help?</h3>
-            <p className="text-xs text-zinc-400 leading-relaxed">
-              Contact our Viramgam support team directly via WhatsApp or phone call for rapid quote and service booking.
-            </p>
+        {/* Right Column: Unified Sticky Booking & Consultation Card */}
+        <div className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-24 space-y-4">
+          <div className="bg-white border border-zinc-200 rounded-2xl p-6 shadow-sm space-y-5">
+            <div>
+              <span className="text-[10px] uppercase font-bold tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60 inline-block mb-1.5">
+                Fast Service Booking
+              </span>
+              <h2 className="text-lg font-bold text-zinc-950">
+                Service Consultation & Quote
+              </h2>
+              <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
+                Connect directly with our technical team for instant estimates and on-site booking.
+              </p>
+            </div>
 
-            <div className="space-y-2.5 pt-2">
+            {/* Quick Action Buttons */}
+            <div className="grid grid-cols-1 gap-2.5">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white text-sm font-medium py-3 rounded-xl transition-all"
+                className="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-semibold py-3 px-4 rounded-xl shadow-xs transition-all active:scale-[0.99]"
               >
-                <MessageCircle className="w-4 h-4 fill-white text-[#25D366]" />
-                <span>Enquire via WhatsApp</span>
+                <WhatsAppIcon className="w-4 h-4 text-white" />
+                <span>Instant WhatsApp Quote</span>
               </a>
 
               <a
-                href="tel:+919825012345"
-                className="w-full flex items-center justify-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-medium py-3 rounded-xl transition-all border border-zinc-700"
+                href="tel:+917984348018"
+                className="w-full flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold py-3 px-4 rounded-xl transition-all active:scale-[0.99]"
               >
                 <Phone className="w-4 h-4 text-emerald-400" />
-                <span>Call +91 98250 12345</span>
+                <span>Call +91 79843 48018</span>
               </a>
-            </div>
-          </div>
 
-          {/* Form */}
-          <div>
-            <h4 className="text-sm font-bold text-zinc-900 mb-2">
-              Send Online Service Enquiry
-            </h4>
+              <Link
+                href="/contact"
+                className="w-full flex items-center justify-center gap-2 bg-zinc-50 hover:bg-zinc-100 text-zinc-900 text-xs sm:text-sm font-semibold tracking-tight py-3 px-5 rounded-xl transition-all active:scale-[0.99] border border-zinc-200 group"
+              >
+                <Mail className="w-4 h-4 text-zinc-600 group-hover:text-zinc-950 transition-colors" />
+                <span>Visit Store & Support Desk</span>
+              </Link>
+            </div>
+
+            {/* Subtle Divider */}
+            <div className="relative my-2">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-zinc-200" />
+              </div>
+              <div className="relative flex justify-center text-[10px] uppercase tracking-wider text-zinc-400">
+                <span className="bg-white px-2 font-semibold">Or Send an Online Enquiry</span>
+              </div>
+            </div>
+
+            {/* Compact, Perfectly Proportioned Form */}
             <EnquiryForm
+              compact
+              hideCardWrapper
               initialSubject="SERVICE_ENQUIRY"
               referenceItem={{
                 itemType: 'SERVICE',
@@ -169,6 +212,12 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
                 itemSkuOrSlug: service.slug,
               }}
             />
+          </div>
+
+          {/* Quick Location & Hours Footnote */}
+          <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200/70 text-xs text-zinc-600 flex items-center justify-between">
+            <span className="font-medium">📍 Viramgam, Gujarat</span>
+            <span className="text-zinc-500">Mon - Sat: 9 AM - 8 PM</span>
           </div>
         </div>
       </div>

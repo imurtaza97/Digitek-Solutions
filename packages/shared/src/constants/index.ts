@@ -96,8 +96,8 @@ export const DEFAULT_BUSINESS_SETTINGS = {
     'Digitek Solutions is Viramgam’s premier IT services, computer hardware, and security surveillance provider. We deliver enterprise-grade digital development, precision repair, and modern CCTV infrastructure tailored for local businesses and modern enterprises.',
   missionStatement:
     'To empower businesses and individuals with robust, cost-effective computing technology, reliable security infrastructure, and dependable technical support.',
-  phonePrimary: '+91 98250 00000',
-  whatsappNumber: '919825000000',
+  phonePrimary: '+91 79843 48018',
+  whatsappNumber: '917984348018',
   emailPrimary: 'contact@digiteksolutions.in',
   address: {
     street: 'Station Road, Near Bus Stand',
@@ -108,7 +108,7 @@ export const DEFAULT_BUSINESS_SETTINGS = {
       'https://maps.google.com/maps?q=Viramgam%20Gujarat&t=&z=14&ie=UTF8&iwloc=&output=embed',
     googleMapsLink: 'https://maps.google.com/?q=Viramgam+Gujarat',
   },
-  businessHours: 'Monday – Saturday: 9:30 AM – 8:30 PM (Sunday Closed)',
+  businessHours: 'Monday – Saturday: 9:00 AM – 8:00 PM (Sunday Closed)',
   socialLinks: {
     facebook: 'https://facebook.com',
     instagram: 'https://instagram.com',
@@ -140,4 +140,28 @@ export function formatINR(price?: number | null): string {
     currency: 'INR',
     maximumFractionDigits: 0,
   }).format(price);
+}
+
+/**
+ * Calculates discount percentage given selling price and original price, or returns explicit percentage.
+ */
+export function calculateDiscountPercentage(
+  sellingPrice?: number | null,
+  originalPrice?: number | null,
+  explicitDiscount?: number | null
+): number | null {
+  if (explicitDiscount !== undefined && explicitDiscount !== null && explicitDiscount > 0) {
+    return Math.round(explicitDiscount);
+  }
+  if (
+    sellingPrice !== undefined &&
+    sellingPrice !== null &&
+    originalPrice !== undefined &&
+    originalPrice !== null &&
+    originalPrice > sellingPrice
+  ) {
+    const diff = originalPrice - sellingPrice;
+    return Math.round((diff / originalPrice) * 100);
+  }
+  return null;
 }

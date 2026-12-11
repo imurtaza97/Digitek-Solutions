@@ -8,6 +8,9 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        iceland: ['var(--font-iceland)', 'Iceland', 'sans-serif'],
+      },
       colors: {
         whatsapp: {
           DEFAULT: '#25D366',

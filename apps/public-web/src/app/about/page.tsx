@@ -9,16 +9,16 @@ import {
   Clock,
   Phone,
   ArrowRight,
-  MessageCircle,
 } from 'lucide-react';
 import { getBusinessSettings } from '@/lib/data';
 import { PillarGrid } from '@/components/PillarGrid';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { generateWhatsAppLink } from '@digitek/shared';
 
 export const metadata: Metadata = {
-  title: 'About Digitek Solutions | IT & CCTV Specialists in Viramgam',
+  title: 'About Digitek Solutions | IT & CCTV Specialists',
   description:
-    'Learn about Digitek Solutions, our mission, technical capabilities, and our commitment to providing top-tier computer sales, repair, and CCTV surveillance in Viramgam, Gujarat.',
+    'Learn about Digitek Solutions, our mission, technical capabilities, and our commitment to providing top-tier computer sales, repair, and CCTV surveillance.',
 };
 
 export const revalidate = 60;
@@ -27,7 +27,7 @@ export default async function AboutPage() {
   const settings = await getBusinessSettings();
 
   const whatsappUrl = generateWhatsAppLink(
-    settings.whatsappNumber || '919825012345',
+    settings.whatsappNumber || '917984348018',
     'Hello Digitek Solutions, I would like to know more about your company.'
   );
 
@@ -40,7 +40,7 @@ export default async function AboutPage() {
             About Our Business
           </span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-zinc-950 tracking-tight">
-            Building Trusted IT Infrastructure & Security in Viramgam.
+            Building Trusted IT Infrastructure & Security.
           </h1>
           <p className="text-lg text-zinc-600 leading-relaxed">
             {settings.aboutUsContent}
@@ -78,10 +78,10 @@ export default async function AboutPage() {
               <Users className="w-5 h-5" />
             </div>
             <h3 className="text-lg font-bold text-zinc-950">
-              Local Accountability
+              Direct Accountability
             </h3>
             <p className="text-sm text-zinc-600 leading-relaxed">
-              With our physical repair and hardware facility in Viramgam, our technicians are always a phone call or a store visit away for immediate support and AMC maintenance.
+              With our dedicated repair and hardware facility, our technicians are always a phone call or a store visit away for immediate support and AMC maintenance.
             </p>
           </div>
         </div>
@@ -94,18 +94,18 @@ export default async function AboutPage() {
             Capabilities
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-zinc-950 tracking-tight">
-            Our Core Domains
+            Our Core Solutions
           </h2>
         </div>
         <PillarGrid />
       </section>
 
-      {/* 4. Local Presence / Viramgam Office info */}
+      {/* 4. Local Presence / Service Center info */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="bg-zinc-950 text-white rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-3 max-w-xl">
             <h3 className="text-2xl sm:text-3xl font-bold">
-              Visit Our Store in Viramgam
+              Visit Our Store & Service Center
             </h3>
             <p className="text-zinc-400 text-sm leading-relaxed">
               Drop by for in-person hardware consultation, laptop drop-off servicing, CCTV demonstration, or to discuss customized digital solutions.
@@ -117,11 +117,11 @@ export default async function AboutPage() {
               </div>
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Monday – Saturday: 9:30 AM – 8:30 PM (Sunday Closed)</span>
+                <span>Monday – Saturday: 9:00 AM – 8:00 PM (Sunday Closed)</span>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>+91 98250 12345</span>
+                <span>+91 79843 48018</span>
               </div>
             </div>
           </div>
@@ -133,7 +133,7 @@ export default async function AboutPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white px-6 py-3.5 rounded-xl font-medium text-sm transition-all"
             >
-              <MessageCircle className="w-4 h-4 fill-white text-[#25D366]" />
+              <WhatsAppIcon className="w-4 h-4 text-white" />
               <span>WhatsApp Chat</span>
             </a>
             <Link

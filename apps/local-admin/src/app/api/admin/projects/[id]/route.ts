@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import mongoose from 'mongoose';
 import { requireAuth, triggerRevalidation } from '@/lib/auth';
 import { connectToDatabase, ProjectModel } from '@digitek/database';
 import { projectSchema } from '@digitek/shared';
@@ -13,15 +14,24 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const { id } = await params;
-  await connectToDatabase();
-  const project = await ProjectModel.findById(id).populate('categoryId').lean();
+  try {
+    const { id } = await params;
+    if (!mongoose.isValidObjectId(id)) {
+      return NextResponse.json({ error: 'Invalid project ID format' }, { status: 400 });
+    }
 
-  if (!project) {
-    return NextResponse.json({ error: 'Project not found' }, { status: 404 });
+    await connectToDatabase();
+    const project = await ProjectModel.findById(id).populate('categoryId').lean();
+
+    if (!project) {
+      return NextResponse.json({ error: 'Project not found' }, { status: 404 });
+    }
+
+    return NextResponse.json(project);
+  } catch (error) {
+    console.error('Fetch project error:', error);
+    return NextResponse.json({ error: 'Failed to fetch project' }, { status: 500 });
   }
-
-  return NextResponse.json(project);
 }
 
 export async function PUT(req: NextRequest, { params }: RouteParams) {
@@ -32,6 +42,10 @@ export async function PUT(req: NextRequest, { params }: RouteParams) {
 
   try {
     const { id } = await params;
+    if (!mongoose.isValidObjectId(id)) {
+      return NextResponse.json({ error: 'Invalid project ID format' }, { status: 400 });
+    }
+
     const body = await req.json();
     const parsed = projectSchema.safeParse(body);
 
@@ -71,6 +85,10 @@ export async function DELETE(req: NextRequest, { params }: RouteParams) {
 
   try {
     const { id } = await params;
+    if (!mongoose.isValidObjectId(id)) {
+      return NextResponse.json({ error: 'Invalid project ID format' }, { status: 400 });
+    }
+
     await connectToDatabase();
     const project = await ProjectModel.findByIdAndDelete(id);
 

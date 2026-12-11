@@ -36,6 +36,23 @@ export async function POST(req: NextRequest) {
 
     await connectToDatabase();
 
+    // Anti-Spam Rate Limiting: max 5 enquiries per IP per 15 minutes
+    const fifteenMinutesAgo = new Date(Date.now() - 15 * 60 * 1000);
+    const recentSubmissions = await EnquiryModel.countDocuments({
+      ipHash,
+      createdAt: { $gte: fifteenMinutesAgo },
+    });
+
+    if (recentSubmissions >= 5) {
+      return NextResponse.json(
+        {
+          error:
+            'Too many submissions received. Please wait a few minutes before trying again or reach out on WhatsApp.',
+        },
+        { status: 429 }
+      );
+    }
+
     const enquiry = await EnquiryModel.create({
       customerName,
       contactPhone,

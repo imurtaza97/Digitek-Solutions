@@ -60,6 +60,14 @@ const ProductSchema = new Schema<ProductDocument>(
       type: Number,
       default: null,
     },
+    originalPrice: {
+      type: Number,
+      default: null,
+    },
+    discountPercentage: {
+      type: Number,
+      default: null,
+    },
     showPricePublicly: {
       type: Boolean,
       default: true,

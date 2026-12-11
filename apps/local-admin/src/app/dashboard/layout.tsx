@@ -15,9 +15,12 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div className="flex min-h-screen bg-zinc-100">
-      <AdminSidebar adminUsername={session.username} />
-      <main className="flex-1 p-6 sm:p-10 max-w-7xl mx-auto w-full overflow-y-auto">
+    <div className="flex min-h-screen bg-zinc-50">
+      <AdminSidebar
+        adminUsername={session.username}
+        adminFullName={session.fullName}
+      />
+      <main className="flex-1 p-6 sm:p-8 max-w-7xl mx-auto w-full overflow-y-auto">
         {children}
       </main>
     </div>

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import mongoose from 'mongoose';
 import { requireAuth, triggerRevalidation } from '@/lib/auth';
 import { connectToDatabase, ProductModel } from '@digitek/database';
 import { productSchema } from '@digitek/shared';
@@ -13,15 +14,24 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const { id } = await params;
-  await connectToDatabase();
-  const product = await ProductModel.findById(id).populate('categoryId').lean();
+  try {
+    const { id } = await params;
+    if (!mongoose.isValidObjectId(id)) {
+      return NextResponse.json({ error: 'Invalid product ID format' }, { status: 400 });
+    }
 
-  if (!product) {
-    return NextResponse.json({ error: 'Product not found' }, { status: 404 });
+    await connectToDatabase();
+    const product = await ProductModel.findById(id).populate('categoryId').lean();
+
+    if (!product) {
+      return NextResponse.json({ error: 'Product not found' }, { status: 404 });
+    }
+
+    return NextResponse.json(product);
+  } catch (error) {
+    console.error('Fetch product error:', error);
+    return NextResponse.json({ error: 'Failed to fetch product' }, { status: 500 });
   }
-
-  return NextResponse.json(product);
 }
 
 export async function PUT(req: NextRequest, { params }: RouteParams) {
@@ -32,6 +42,10 @@ export async function PUT(req: NextRequest, { params }: RouteParams) {
 
   try {
     const { id } = await params;
+    if (!mongoose.isValidObjectId(id)) {
+      return NextResponse.json({ error: 'Invalid product ID format' }, { status: 400 });
+    }
+
     const body = await req.json();
     const parsed = productSchema.safeParse(body);
 
@@ -68,6 +82,10 @@ export async function DELETE(req: NextRequest, { params }: RouteParams) {
 
   try {
     const { id } = await params;
+    if (!mongoose.isValidObjectId(id)) {
+      return NextResponse.json({ error: 'Invalid product ID format' }, { status: 400 });
+    }
+
     await connectToDatabase();
     const product = await ProductModel.findByIdAndDelete(id);
 

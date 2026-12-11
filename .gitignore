@@ -23,5 +23,6 @@ yarn-error.log*
 # OS / Editor Files
 .DS_Store
 *.pem
+*.tsbuildinfo
 .vscode/
 .idea/

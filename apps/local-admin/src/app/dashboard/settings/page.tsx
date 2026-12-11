@@ -237,7 +237,7 @@ export default function SettingsAdminPage() {
               onChange={(e) =>
                 setFormData({ ...formData, businessHours: e.target.value })
               }
-              placeholder="Monday – Saturday: 9:30 AM – 8:30 PM (Sunday Closed)"
+              placeholder="Monday – Saturday: 9:00 AM – 8:00 PM (Sunday Closed)"
               className="w-full bg-white border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm text-zinc-950 focus:outline-none focus:ring-2 focus:ring-zinc-950"
             />
           </div>

@@ -176,10 +176,21 @@ export async function getFeaturedProjects(): Promise<IProject[]> {
   }
 }
 
-export async function getAllProjects(): Promise<IProject[]> {
+export async function getAllProjects(pillar?: string): Promise<IProject[]> {
   try {
     await connectToDatabase();
-    const projects = await ProjectModel.find({ isPublished: true })
+    let query: Record<string, unknown> = { isPublished: true };
+
+    if (pillar) {
+      const categories = await CategoryModel.find({
+        pillar,
+        type: 'SERVICE',
+      }).select('_id');
+      const catIds = categories.map((c) => c._id);
+      query = { ...query, categoryId: { $in: catIds } };
+    }
+
+    const projects = await ProjectModel.find(query)
       .populate('categoryId')
       .sort({ createdAt: -1 })
       .lean();

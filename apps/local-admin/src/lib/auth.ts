@@ -22,8 +22,12 @@ export async function requireAuth() {
 export async function triggerRevalidation(tags?: string[], paths?: string[]) {
   try {
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-    const secret =
-      process.env.REVALIDATION_SECRET_TOKEN || 'local_revalidation_secret_key_123';
+    const secret = process.env.REVALIDATION_SECRET_TOKEN;
+
+    if (!secret) {
+      console.warn('Revalidation secret token is not defined. Skipping remote revalidation.');
+      return;
+    }
 
     await fetch(`${siteUrl}/api/revalidate`, {
       method: 'POST',

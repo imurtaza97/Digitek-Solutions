@@ -63,7 +63,7 @@ npm install
 # 2. Compile shared TypeScript packages
 npm run build:packages
 
-# 3. Seed MongoDB Atlas with initial Viramgam business data
+# 3. Seed/Initialize First Admin from .env (and clean any dummy sample data)
 npm run seed
 ```
 
@@ -88,13 +88,19 @@ npm run dev:all
 
 ---
 
-## 4. Default Seed Credentials (Local Admin)
+## 4. Admin Credentials & First-Run Seeding
 
-- **Login URL:** `http://localhost:3001/login`
-- **Username:** `admin`
-- **Password:** `Admin@Digitek2026`
+The first administrator account is seeded **automatically on the first run only** from your `.env` configuration:
 
----
+- **Full Name:** Set via `ADMIN_FULL_NAME` in `.env` (default: `System Administrator`)
+- **Username:** Set via `ADMIN_USERNAME` in `.env` (default: `admin`)
+- **Email:** Set via `ADMIN_EMAIL` in `.env` (default: `admin@digiteksolutions.in`)
+- **Password:** Set via `ADMIN_PASSWORD` in `.env` (default: `Admin@Digitek2026`)
+
+When the application boots or receives its first request, it detects if an admin exists:
+- **First run (0 admins in database):** Automatically seeds the first admin account and baseline business settings from `.env`.
+- **Subsequent runs:** Immediately skips seeding to ensure existing administrative credentials and passwords are never altered or overwritten.
+- **Manual seeding:** You can also run `npm run seed` at any time; it will safely skip if an admin already exists (pass `-- --force` if you ever explicitly need to reset credentials).
 
 ## 5. Environment Variables Template
 
@@ -119,6 +125,12 @@ SESSION_SECRET="complex_password_at_least_32_characters_long_for_digitek_solutio
 # Application URLs
 NEXT_PUBLIC_SITE_URL="http://localhost:3000"
 NEXT_PUBLIC_ADMIN_URL="http://localhost:3001"
+
+# First Administrator Configuration (First Run)
+ADMIN_FULL_NAME="System Administrator"
+ADMIN_USERNAME="admin"
+ADMIN_EMAIL="admin@digiteksolutions.in"
+ADMIN_PASSWORD="Admin@Digitek2026"
 ```
 
 ---

@@ -23,7 +23,9 @@ export default function NewProductPage() {
     slug: '',
     sku: '',
     categoryId: '',
+    originalPrice: '' as string | number,
     sellingPrice: '' as string | number,
+    discountPercentage: '' as string | number,
     showPricePublicly: true,
     availabilityStatus: 'IN_STOCK',
     shortDescription: '',
@@ -74,6 +76,54 @@ export default function NewProductPage() {
     }));
   }
 
+  function handleOriginalPriceChange(val: string) {
+    const orig = parseFloat(val);
+    const disc = parseFloat(formData.discountPercentage as string);
+    let updatedSelling = formData.sellingPrice;
+
+    if (!isNaN(orig) && !isNaN(disc) && disc >= 0 && disc <= 100) {
+      updatedSelling = Math.round(orig * (1 - disc / 100));
+    }
+
+    setFormData((prev) => ({
+      ...prev,
+      originalPrice: val,
+      sellingPrice: updatedSelling,
+    }));
+  }
+
+  function handleDiscountChange(val: string) {
+    const disc = parseFloat(val);
+    const orig = parseFloat(formData.originalPrice as string);
+    let updatedSelling = formData.sellingPrice;
+
+    if (!isNaN(orig) && !isNaN(disc) && disc >= 0 && disc <= 100) {
+      updatedSelling = Math.round(orig * (1 - disc / 100));
+    }
+
+    setFormData((prev) => ({
+      ...prev,
+      discountPercentage: val,
+      sellingPrice: updatedSelling,
+    }));
+  }
+
+  function handleSellingPriceChange(val: string) {
+    const sell = parseFloat(val);
+    const orig = parseFloat(formData.originalPrice as string);
+    let updatedDisc = formData.discountPercentage;
+
+    if (!isNaN(orig) && !isNaN(sell) && orig > sell && orig > 0) {
+      updatedDisc = Math.round(((orig - sell) / orig) * 100);
+    }
+
+    setFormData((prev) => ({
+      ...prev,
+      sellingPrice: val,
+      discountPercentage: updatedDisc,
+    }));
+  }
+
   function addSpecification() {
     setFormData((prev) => ({
       ...prev,
@@ -102,7 +152,9 @@ export default function NewProductPage() {
     try {
       const payload = {
         ...formData,
+        originalPrice: formData.originalPrice ? Number(formData.originalPrice) : null,
         sellingPrice: formData.sellingPrice ? Number(formData.sellingPrice) : null,
+        discountPercentage: formData.discountPercentage ? Number(formData.discountPercentage) : null,
         specifications: formData.specifications.filter((s) => s.key && s.value),
       };
 
@@ -242,23 +294,64 @@ export default function NewProductPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
-                Selling Price (INR ₹)
-              </label>
-              <input
-                type="number"
-                value={formData.sellingPrice}
-                onChange={(e) =>
-                  setFormData({ ...formData, sellingPrice: e.target.value })
-                }
-                placeholder="42500 (leave blank for Quote on Request)"
-                className="w-full bg-white border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm text-zinc-950 focus:outline-none focus:ring-2 focus:ring-zinc-950"
-              />
+          {/* Pricing & Discount Section */}
+          <div className="bg-zinc-50 border border-zinc-200 rounded-xl p-4 sm:p-5 space-y-4">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-950">
+              Pricing & Discount Settings
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                  Original MRP (INR ₹)
+                </label>
+                <input
+                  type="number"
+                  value={formData.originalPrice}
+                  onChange={(e) => handleOriginalPriceChange(e.target.value)}
+                  placeholder="e.g. 49990"
+                  className="w-full bg-white border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm text-zinc-950 focus:outline-none focus:ring-2 focus:ring-zinc-950"
+                />
+                <span className="text-[10px] text-zinc-400 mt-1 block">
+                  Original regular price before discount
+                </span>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                  Discount (%)
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  max="100"
+                  value={formData.discountPercentage}
+                  onChange={(e) => handleDiscountChange(e.target.value)}
+                  placeholder="e.g. 15"
+                  className="w-full bg-white border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm text-zinc-950 focus:outline-none focus:ring-2 focus:ring-zinc-950"
+                />
+                <span className="text-[10px] text-zinc-400 mt-1 block">
+                  Discount percentage applied
+                </span>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                  Selling / Offer Price (INR ₹)
+                </label>
+                <input
+                  type="number"
+                  value={formData.sellingPrice}
+                  onChange={(e) => handleSellingPriceChange(e.target.value)}
+                  placeholder="e.g. 42500"
+                  className="w-full bg-white border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm text-zinc-950 font-semibold focus:outline-none focus:ring-2 focus:ring-zinc-950"
+                />
+                <span className="text-[10px] text-zinc-400 mt-1 block">
+                  Final price payable by customer
+                </span>
+              </div>
             </div>
 
-            <div className="flex items-center pt-6">
+            <div className="pt-2 border-t border-zinc-200/70 flex items-center justify-between">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
@@ -275,6 +368,12 @@ export default function NewProductPage() {
                   Display Price Publicly
                 </span>
               </label>
+
+              {formData.originalPrice && formData.sellingPrice && Number(formData.originalPrice) > Number(formData.sellingPrice) && (
+                <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                  Discount: {formData.discountPercentage}% OFF (Save ₹{Number(formData.originalPrice) - Number(formData.sellingPrice)})
+                </span>
+              )}
             </div>
           </div>
 

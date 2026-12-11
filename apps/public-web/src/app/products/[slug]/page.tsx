@@ -5,7 +5,6 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import {
   ChevronRight,
-  MessageCircle,
   Phone,
   ShieldCheck,
   Truck,
@@ -13,10 +12,13 @@ import {
 } from 'lucide-react';
 import { getProductBySlug } from '@/lib/data';
 import { EnquiryForm } from '@/components/EnquiryForm';
+import { FormattedContent } from '@/components/FormattedContent';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import {
   AVAILABILITY_STATUS_LABELS,
   formatINR,
   generateWhatsAppLink,
+  calculateDiscountPercentage,
 } from '@digitek/shared';
 
 export const revalidate = 60;
@@ -38,7 +40,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${product.name} | Digitek Solutions Viramgam`,
+    title: `${product.name} | Digitek Solutions`,
     description: product.shortDescription,
   };
 }
@@ -62,6 +64,12 @@ export default async function ProductDetailPage({
     AVAILABILITY_STATUS_LABELS[product.availabilityStatus] ||
     AVAILABILITY_STATUS_LABELS.IN_STOCK;
 
+  const discount = calculateDiscountPercentage(
+    product.sellingPrice,
+    product.originalPrice,
+    product.discountPercentage
+  );
+
   const displayPrice = product.showPricePublicly
     ? formatINR(product.sellingPrice)
     : 'Contact for Price';
@@ -71,7 +79,7 @@ export default async function ProductDetailPage({
     'https://images.unsplash.com/photo-1588508065123-287b28e013da?auto=format&fit=crop&w=800&q=80';
 
   const whatsappUrl = generateWhatsAppLink(
-    '919825012345',
+    '917984348018',
     `Hello Digitek Solutions, I want to enquire about availability and price for: "${product.name}" (SKU: ${product.sku}).`
   );
 
@@ -153,23 +161,40 @@ export default async function ProductDetailPage({
             </p>
 
             {/* Price Box */}
-            <div className="mt-6 p-4 rounded-xl bg-zinc-50 border border-zinc-200 flex items-center justify-between">
+            <div className="mt-6 p-5 rounded-2xl bg-zinc-50 border border-zinc-200 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <span className="text-xs uppercase tracking-wider text-zinc-500 font-semibold block">
+                <span className="text-xs uppercase tracking-wider text-zinc-500 font-semibold block mb-0.5">
                   Price
                 </span>
-                <span className="text-2xl font-extrabold text-zinc-950">
-                  {displayPrice}
-                </span>
+                <div className="flex items-baseline gap-2.5 flex-wrap">
+                  <span className="text-2xl sm:text-3xl font-extrabold text-zinc-950">
+                    {displayPrice}
+                  </span>
+                  {discount && product.showPricePublicly && product.originalPrice && (
+                    <span className="text-base text-zinc-400 line-through font-normal">
+                      {formatINR(product.originalPrice)}
+                    </span>
+                  )}
+                  {discount && product.showPricePublicly && (
+                    <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200">
+                      {discount}% OFF
+                    </span>
+                  )}
+                </div>
+                {discount && product.showPricePublicly && product.originalPrice && product.sellingPrice && (
+                  <span className="text-xs text-emerald-600 font-medium block mt-1">
+                    You save {formatINR(product.originalPrice - product.sellingPrice)} ({discount}%)
+                  </span>
+                )}
               </div>
 
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white text-sm font-medium px-5 py-2.5 rounded-lg shadow-sm transition-all"
+                className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white text-sm font-semibold px-6 py-3 rounded-xl shadow-md shadow-emerald-500/20 transition-all active:scale-[0.98]"
               >
-                <MessageCircle className="w-4 h-4 fill-white text-[#25D366]" />
+                <WhatsAppIcon className="w-4 h-4 text-white" />
                 <span>Enquire on WhatsApp</span>
               </a>
             </div>
@@ -205,9 +230,7 @@ export default async function ProductDetailPage({
               <h2 className="text-lg font-bold text-zinc-950 mb-3">
                 Product Details
               </h2>
-              <p className="text-zinc-700 text-sm leading-relaxed whitespace-pre-line">
-                {product.detailedDescription}
-              </p>
+              <FormattedContent content={product.detailedDescription} />
             </div>
           )}
 
@@ -217,9 +240,10 @@ export default async function ProductDetailPage({
               Interested in this item?
             </h3>
             <p className="text-xs text-zinc-500 mb-4">
-              Send us an enquiry with your contact number and our Viramgam store manager will check current inventory and get back to you.
+              Send us an enquiry with your contact number and our store team will check current inventory and get back to you.
             </p>
             <EnquiryForm
+              compact
               initialSubject="PRODUCT_ENQUIRY"
               referenceItem={{
                 itemType: 'PRODUCT',

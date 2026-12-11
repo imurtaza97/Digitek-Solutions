@@ -40,10 +40,10 @@ export default function NewProjectPage() {
       try {
         const res = await fetch('/api/admin/categories');
         const data = await res.json();
-        const projectCats = data.filter((c: { type: string }) => c.type === 'PROJECT');
-        setCategories(projectCats);
-        if (projectCats.length > 0) {
-          setFormData((prev) => ({ ...prev, categoryId: projectCats[0]._id }));
+        const serviceCats = data.filter((c: { type: string }) => c.type === 'SERVICE');
+        setCategories(serviceCats);
+        if (serviceCats.length > 0) {
+          setFormData((prev) => ({ ...prev, categoryId: serviceCats[0]._id }));
         }
       } catch (e) {
         console.error(e);

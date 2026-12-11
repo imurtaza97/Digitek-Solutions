@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Iceland } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
@@ -10,22 +10,29 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
+const iceland = Iceland({
+  weight: '400',
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-iceland',
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://digiteksolutions.in'),
   title: {
-    default: 'Digitek Solutions | IT Infrastructure, Hardware Sales & CCTV Surveillance in Viramgam',
-    template: '%s | Digitek Solutions Viramgam',
+    default: 'Digitek Solutions | IT Infrastructure, Hardware Sales & CCTV Surveillance',
+    template: '%s | Digitek Solutions',
   },
   description:
-    'Viramgam’s leading IT solutions provider. Computer & laptop repairs, branded hardware sales, custom web development, and enterprise HD CCTV surveillance installation.',
+    'Leading IT solutions provider. Computer & laptop repairs, branded hardware sales, custom web development, and enterprise HD CCTV surveillance installation.',
   keywords: [
     'Digitek Solutions',
-    'Viramgam Computer Store',
-    'Laptop Repair Viramgam',
-    'CCTV Installation Viramgam',
-    'Computer Sales Viramgam',
-    'IT Solutions Gujarat',
-    'Web Development Viramgam',
+    'Computer Store',
+    'Laptop Repair',
+    'CCTV Installation',
+    'Computer Sales',
+    'IT Solutions',
+    'Web Development',
   ],
   authors: [{ name: 'Digitek Solutions' }],
   creator: 'Digitek Solutions',
@@ -33,9 +40,9 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_IN',
     url: 'https://digiteksolutions.in',
-    title: 'Digitek Solutions | Computer Sales, Repair & CCTV Surveillance in Viramgam',
+    title: 'Digitek Solutions | Computer Sales, Repair & CCTV Surveillance',
     description:
-      'Computer & laptop repair, hardware sales, software development, and CCTV security systems in Viramgam, Gujarat.',
+      'Computer & laptop repair, hardware sales, software development, and CCTV security systems.',
     siteName: 'Digitek Solutions',
   },
 };
@@ -46,7 +53,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${iceland.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -56,7 +63,7 @@ export default function RootLayout({
               '@type': 'LocalBusiness',
               name: 'Digitek Solutions',
               image: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9',
-              telephone: '+919825012345',
+              telephone: '+917984348018',
               email: 'info@digiteksolutions.in',
               address: {
                 '@type': 'PostalAddress',
@@ -82,8 +89,8 @@ export default function RootLayout({
                     'Friday',
                     'Saturday',
                   ],
-                  opens: '09:30',
-                  closes: '20:30',
+                  opens: '09:00',
+                  closes: '20:00',
                 },
               ],
               priceRange: '₹₹',

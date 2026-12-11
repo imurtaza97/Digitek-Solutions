@@ -8,7 +8,7 @@ import { ProductCard } from '@/components/ProductCard';
 export const metadata: Metadata = {
   title: 'Computer Sales, Laptops & CCTV Equipment | Digitek Solutions',
   description:
-    'Browse desktop computers, branded laptops, NVMe SSDs, RAM upgrades, and CCTV surveillance equipment available at Digitek Solutions Viramgam.',
+    'Browse desktop computers, branded laptops, NVMe SSDs, RAM upgrades, and CCTV surveillance equipment available at Digitek Solutions.',
 };
 
 export const revalidate = 60;
@@ -42,7 +42,7 @@ export default async function ProductsPage({
           Computer Hardware & CCTV Equipment
         </h1>
         <p className="text-zinc-600 text-base mt-2">
-          Genuine components, business laptops, assembled desktop PCs, and complete security camera kits available for immediate dispatch or in-store purchase in Viramgam.
+          Genuine components, business laptops, assembled desktop PCs, and complete security camera kits available for immediate dispatch or in-store pickup.
         </p>
       </div>
 

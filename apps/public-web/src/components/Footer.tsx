@@ -5,16 +5,52 @@ import {
   Phone,
   Mail,
   Clock,
-  Cpu,
   ArrowUpRight,
-  MessageCircle,
+  Instagram,
+  Facebook,
+  Linkedin,
+  Youtube,
 } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { generateWhatsAppLink } from '@digitek/shared';
+
+const SOCIAL_LINKS = [
+  {
+    name: 'Instagram',
+    href: 'https://instagram.com/digiteksolutions',
+    icon: Instagram,
+    hoverClass: 'hover:text-pink-400 hover:border-pink-500/40 hover:bg-pink-500/10',
+  },
+  {
+    name: 'Facebook',
+    href: 'https://facebook.com/digiteksolutions',
+    icon: Facebook,
+    hoverClass: 'hover:text-blue-400 hover:border-blue-500/40 hover:bg-blue-500/10',
+  },
+  {
+    name: 'LinkedIn',
+    href: 'https://linkedin.com/company/digitek-solutions',
+    icon: Linkedin,
+    hoverClass: 'hover:text-sky-400 hover:border-sky-500/40 hover:bg-sky-500/10',
+  },
+  {
+    name: 'YouTube',
+    href: 'https://youtube.com/@digiteksolutions',
+    icon: Youtube,
+    hoverClass: 'hover:text-red-400 hover:border-red-500/40 hover:bg-red-500/10',
+  },
+  {
+    name: 'WhatsApp',
+    href: generateWhatsAppLink('917984348018', 'Hello Digitek Solutions, I would like to connect with your team.'),
+    icon: WhatsAppIcon,
+    hoverClass: 'hover:text-emerald-400 hover:border-emerald-500/40 hover:bg-emerald-500/10',
+  },
+];
 
 export function Footer() {
   const whatsappUrl = generateWhatsAppLink(
-    '919825012345',
-    'Hello Digitek Solutions, I would like to enquire about your services in Viramgam.'
+    '917984348018',
+    'Hello Digitek Solutions, I would like to enquire about your services.'
   );
 
   return (
@@ -24,7 +60,7 @@ export function Footer() {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <h3 className="text-2xl font-bold text-white tracking-tight">
-              Need Reliable IT Support or CCTV in Viramgam?
+              Need Reliable IT Support or CCTV Solutions?
             </h3>
             <p className="text-zinc-400 text-sm mt-1 max-w-xl">
               Get rapid on-site assistance, genuine computer components, and professional security installations backed by warranty.
@@ -32,20 +68,18 @@ export function Footer() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white px-5 py-3 rounded-lg font-medium text-sm transition-all"
+              href="tel:+917984348018"
+              className="inline-flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-white px-5 py-3 rounded-lg font-medium text-sm transition-all border border-zinc-700"
             >
-              <MessageCircle className="w-4 h-4 fill-white text-[#25D366]" />
-              <span>Chat on WhatsApp</span>
+              <Phone className="w-4 h-4 text-emerald-400" />
+              <span>Call +91 79843 48018</span>
             </a>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-white px-5 py-3 rounded-lg font-medium text-sm transition-all border border-zinc-700"
+              className="inline-flex items-center gap-2 bg-white text-zinc-950 hover:bg-zinc-100 px-5 py-3 rounded-lg font-semibold text-sm transition-all shadow-sm"
             >
-              <span>Contact Us</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <span>Contact Details</span>
+              <ArrowUpRight className="w-4 h-4 text-zinc-600" />
             </Link>
           </div>
         </div>
@@ -56,31 +90,28 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Column 1: Brand & Bio */}
           <div className="lg:col-span-2 space-y-4">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center text-zinc-950 font-bold text-xl">
-                <Cpu className="w-6 h-6 text-zinc-950" />
-              </div>
-              <div>
-                <span className="text-xl font-bold tracking-tight text-white block leading-tight">
-                  DIGITEK
+            <h1 className="flex items-end cursor-pointer">
+              <Link href="/" className="flex items-end">
+                <span className="text-3xl sm:text-4xl font-bold font-iceland tracking-wide whitespace-nowrap text-white">
+                  DigiTek
                 </span>
-                <span className="text-[10px] uppercase tracking-widest text-zinc-400 font-semibold block">
-                  SOLUTIONS • VIRAMGAM
+                <span className="text-sm sm:text-base lowercase pb-0.5 font-iceland tracking-wider text-gray-400">
+                  .solutions
                 </span>
-              </div>
-            </Link>
+              </Link>
+            </h1>
             <p className="text-zinc-400 text-sm leading-relaxed max-w-sm">
               Your trusted partner for computer hardware sales, motherboard repairs, enterprise networking, custom software engineering, and HD CCTV surveillance systems.
             </p>
             <div className="space-y-2 text-sm text-zinc-400 pt-2">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-zinc-400 shrink-0 mt-0.5" />
-                <span>Station Road, Near Bus Stand, Viramgam, Gujarat 382150</span>
+                <span>Viramgam, Gujarat 382150</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-zinc-400 shrink-0" />
-                <a href="tel:+919825012345" className="hover:text-white transition-colors">
-                  +91 98250 12345
+                <a href="tel:+917984348018" className="hover:text-white transition-colors">
+                  +91 79843 48018
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
@@ -91,35 +122,54 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-2.5">
                 <Clock className="w-4 h-4 text-zinc-400 shrink-0" />
-                <span>Mon - Sat: 9:30 AM – 8:30 PM (Sunday Closed)</span>
+                <span>Mon - Sat: 9:00 AM – 8:00 PM (Sunday Closed)</span>
+              </div>
+            </div>
+
+            {/* Social Media Links */}
+            <div className="pt-3">
+              <span className="text-xs font-semibold tracking-wider uppercase text-zinc-400 block mb-3">
+                Connect With Us
+              </span>
+              <div className="flex items-center gap-2.5">
+                {SOCIAL_LINKS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.name}
+                      className={`w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 flex items-center justify-center transition-all ${item.hoverClass}`}
+                    >
+                      <Icon className="w-4 h-4" />
+                    </a>
+                  );
+                })}
               </div>
             </div>
           </div>
 
-          {/* Column 2: 4 Core Pillars */}
+          {/* Column 2: Solutions */}
           <div>
             <h4 className="text-white text-sm font-semibold tracking-wider uppercase mb-4">
-              Core Pillars
+              Our Solutions
             </h4>
             <ul className="space-y-2.5 text-sm text-zinc-400">
               <li>
                 <Link href="/services?pillar=SOFTWARE_DIGITAL" className="hover:text-white transition-colors">
-                  Software & Digital
-                </Link>
-              </li>
-              <li>
-                <Link href="/services?pillar=IT_INFRASTRUCTURE" className="hover:text-white transition-colors">
-                  IT Infrastructure & AMC
+                  Software Solutions
                 </Link>
               </li>
               <li>
                 <Link href="/products" className="hover:text-white transition-colors">
-                  Computer Sales & Hardware
+                  IT Hardware Solutions
                 </Link>
               </li>
               <li>
                 <Link href="/services?pillar=SECURITY_CCTV" className="hover:text-white transition-colors">
-                  Security & CCTV
+                  Networking and Security Solutions
                 </Link>
               </li>
             </ul>
@@ -143,7 +193,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/products?category=cctv-equipment-accessories" className="hover:text-white transition-colors">
-                  Hikvision CCTV Kits
+                  CCTV Surveillance Kits
                 </Link>
               </li>
               <li>
@@ -193,14 +243,20 @@ export function Footer() {
         {/* Bottom row */}
         <div className="mt-12 pt-8 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
           <p>
-            © {new Date().getFullYear()} Digitek Solutions. All rights reserved. Station Road, Viramgam, Gujarat.
+            © {new Date().getFullYear()} Digitek Solutions. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
-            <span>Precision IT Engineering</span>
-            <span>•</span>
-            <span>Local Reliability</span>
-            <span>•</span>
-            <span>Fast AMC Support</span>
+          <div className="flex items-center gap-4 text-zinc-400">
+            {SOCIAL_LINKS.map((item) => (
+              <a
+                key={item.name}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition-colors"
+              >
+                {item.name}
+              </a>
+            ))}
           </div>
         </div>
       </div>

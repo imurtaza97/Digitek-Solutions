@@ -6,4 +6,10 @@
   body {
     @apply bg-zinc-50 text-zinc-900 antialiased selection:bg-zinc-900 selection:text-white;
   }
+
+  /* Disable browser native password reveal and clear buttons to prevent conflict with custom toggles */
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+  }
 }

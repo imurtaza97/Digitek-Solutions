@@ -47,7 +47,7 @@ const BusinessSettingsSchema = new Schema<BusinessSettingsDocument>(
     },
     businessHours: {
       type: String,
-      default: 'Monday – Saturday: 9:30 AM – 8:30 PM (Sunday Closed)',
+      default: 'Monday – Saturday: 9:00 AM – 8:00 PM (Sunday Closed)',
     },
     socialLinks: {
       facebook: { type: String, default: '' },

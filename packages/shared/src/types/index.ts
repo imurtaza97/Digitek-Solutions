@@ -94,6 +94,8 @@ export interface IProduct {
   specifications: ProductSpecification[];
   images: ImageMedia[];
   sellingPrice?: number | null;
+  originalPrice?: number | null;
+  discountPercentage?: number | null;
   showPricePublicly: boolean;
   availabilityStatus: AvailabilityStatus;
   isFeatured: boolean;
@@ -149,10 +151,12 @@ export interface IEnquiry {
 
 export interface IAdmin {
   _id?: string;
+  fullName?: string;
   username: string;
   email: string;
   passwordHash?: string;
   status: AdminStatus;
+  createdBy?: string | null;
   lastLoginAt?: string | Date;
   createdAt?: string | Date;
   updatedAt?: string | Date;

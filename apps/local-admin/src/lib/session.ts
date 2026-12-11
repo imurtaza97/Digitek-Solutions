@@ -5,6 +5,7 @@ export interface SessionData {
   adminId: string;
   username: string;
   email: string;
+  fullName?: string;
 }
 
 export const defaultSession: SessionData = {
@@ -12,12 +13,19 @@ export const defaultSession: SessionData = {
   adminId: '',
   username: '',
   email: '',
+  fullName: '',
 };
 
+const sessionSecret = process.env.SESSION_SECRET;
+
+if (!sessionSecret || sessionSecret.length < 32) {
+  throw new Error(
+    'FATAL: SESSION_SECRET environment variable must be set and at least 32 characters long.'
+  );
+}
+
 export const sessionOptions: SessionOptions = {
-  password:
-    process.env.SESSION_SECRET ||
-    'complex_password_at_least_32_characters_long_for_digitek_solutions_viramgam',
+  password: sessionSecret,
   cookieName: 'digitek_admin_session',
   cookieOptions: {
     secure: process.env.NODE_ENV === 'production',
