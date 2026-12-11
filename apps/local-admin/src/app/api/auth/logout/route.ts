@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { getIronSession } from 'iron-session';
-import { sessionOptions, SessionData } from '@/lib/session';
+import { getSessionOptions, SessionData } from '@/lib/session';
 
 export async function POST() {
   try {
     const cookieStore = await cookies();
-    const session = await getIronSession<SessionData>(cookieStore, sessionOptions);
+    const session = await getIronSession<SessionData>(cookieStore, getSessionOptions());
     session.destroy();
     return NextResponse.json({ success: true, message: 'Logged out' });
   } catch (error) {

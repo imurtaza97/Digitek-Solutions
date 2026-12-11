@@ -16,21 +16,23 @@ export const defaultSession: SessionData = {
   fullName: '',
 };
 
-const sessionSecret = process.env.SESSION_SECRET;
+export function getSessionOptions(): SessionOptions {
+  const sessionSecret = process.env.SESSION_SECRET;
 
-if (!sessionSecret || sessionSecret.length < 32) {
-  throw new Error(
-    'FATAL: SESSION_SECRET environment variable must be set and at least 32 characters long.'
-  );
+  if (!sessionSecret || sessionSecret.length < 32) {
+    throw new Error(
+      'FATAL: SESSION_SECRET environment variable must be set and at least 32 characters long.'
+    );
+  }
+
+  return {
+    password: sessionSecret,
+    cookieName: 'digitek_admin_session',
+    cookieOptions: {
+      secure: process.env.NODE_ENV === 'production',
+      httpOnly: true,
+      maxAge: 60 * 60 * 24 * 7, // 7 days
+      sameSite: 'lax',
+    },
+  };
 }
-
-export const sessionOptions: SessionOptions = {
-  password: sessionSecret,
-  cookieName: 'digitek_admin_session',
-  cookieOptions: {
-    secure: process.env.NODE_ENV === 'production',
-    httpOnly: true,
-    maxAge: 60 * 60 * 24 * 7, // 7 days
-    sameSite: 'lax',
-  },
-};

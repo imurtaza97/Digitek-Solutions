@@ -1,10 +1,10 @@
 import { cookies } from 'next/headers';
 import { getIronSession } from 'iron-session';
-import { sessionOptions, SessionData, defaultSession } from './session';
+import { getSessionOptions, SessionData, defaultSession } from './session';
 
 export async function getSession() {
   const cookieStore = await cookies();
-  const session = await getIronSession<SessionData>(cookieStore, sessionOptions);
+  const session = await getIronSession<SessionData>(cookieStore, getSessionOptions());
   if (!session.isLoggedIn) {
     return defaultSession;
   }

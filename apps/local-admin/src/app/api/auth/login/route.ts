@@ -3,7 +3,7 @@ import { cookies } from 'next/headers';
 import { getIronSession } from 'iron-session';
 import { connectToDatabase, AdminModel, ensureFirstAdmin } from '@digitek/database';
 import { adminLoginSchema } from '@digitek/shared';
-import { sessionOptions, SessionData } from '@/lib/session';
+import { getSessionOptions, SessionData } from '@/lib/session';
 
 // In-memory sliding-window brute force rate limiter
 interface RateLimitRecord {
@@ -97,7 +97,7 @@ export async function POST(req: NextRequest) {
 
     // Set iron-session cookie
     const cookieStore = await cookies();
-    const session = await getIronSession<SessionData>(cookieStore, sessionOptions);
+    const session = await getIronSession<SessionData>(cookieStore, getSessionOptions());
     session.isLoggedIn = true;
     session.adminId = admin._id.toString();
     session.username = admin.username;
