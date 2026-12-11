@@ -1,0 +1,14 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "services": {
+        "local-admin": {
+            "root": "apps/local-admin",
+            "framework": "nextjs"
+        },
+        "public-web": {
+            "root": "apps/public-web",
+            "framework": "nextjs"
+        }
+    },
+    "rewrites": []
+}
