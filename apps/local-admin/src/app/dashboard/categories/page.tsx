@@ -12,6 +12,7 @@ import {
   AlertCircle,
   Tag,
 } from 'lucide-react';
+import { adminApiUrl } from '@/lib/utils';
 
 interface Category {
   _id: string;
@@ -63,7 +64,7 @@ export default function CategoriesAdminPage() {
   async function loadCategories() {
     try {
       setLoading(true);
-      const res = await fetch('/api/admin/categories');
+      const res = await fetch(adminApiUrl('/api/admin/categories'));
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to load categories');
       setCategories(data);
@@ -135,8 +136,8 @@ export default function CategoriesAdminPage() {
     try {
       const isEdit = Boolean(editingCategory);
       const url = isEdit
-        ? `/api/admin/categories/${editingCategory!._id}`
-        : '/api/admin/categories';
+        ? adminApiUrl(`/api/admin/categories/${editingCategory!._id}`)
+        : adminApiUrl('/api/admin/categories');
       const method = isEdit ? 'PUT' : 'POST';
 
       const payload = {
@@ -180,7 +181,7 @@ export default function CategoriesAdminPage() {
     setError('');
 
     try {
-      const res = await fetch(`/api/admin/categories/${id}`, {
+      const res = await fetch(adminApiUrl(`/api/admin/categories/${id}`), {
         method: 'DELETE',
       });
 

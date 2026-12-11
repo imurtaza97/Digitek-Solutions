@@ -4,6 +4,7 @@ import React, { useState, useEffect, use } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Loader2, Save, Trash2, Eye } from 'lucide-react';
+import { adminApiUrl, publicSiteUrl } from '@/lib/utils';
 
 interface CategoryOption {
   _id: string;
@@ -47,8 +48,8 @@ export default function EditProjectPage({ params }: PageProps) {
       try {
         setLoading(true);
         const [catRes, projRes] = await Promise.all([
-          fetch('/api/admin/categories'),
-          fetch(`/api/admin/projects/${id}`),
+          fetch(adminApiUrl('/api/admin/categories')),
+          fetch(adminApiUrl(`/api/admin/projects/${id}`)),
         ]);
 
         const catData = await catRes.json();
@@ -130,7 +131,7 @@ export default function EditProjectPage({ params }: PageProps) {
         isPublished: formData.isPublished,
       };
 
-      const res = await fetch(`/api/admin/projects/${id}`, {
+      const res = await fetch(adminApiUrl(`/api/admin/projects/${id}`), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -157,7 +158,7 @@ export default function EditProjectPage({ params }: PageProps) {
 
     setDeleting(true);
     try {
-      const res = await fetch(`/api/admin/projects/${id}`, {
+      const res = await fetch(adminApiUrl(`/api/admin/projects/${id}`), {
         method: 'DELETE',
       });
 
@@ -204,7 +205,7 @@ export default function EditProjectPage({ params }: PageProps) {
         <div className="flex items-center gap-2">
           {formData.slug && (
             <a
-              href={`http://localhost:3000/projects/${formData.slug}`}
+              href={publicSiteUrl(`/projects/${formData.slug}`)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 bg-white hover:bg-zinc-100 border border-zinc-200 text-zinc-700 text-xs font-semibold px-3 py-2 rounded-lg shadow-2xs transition-colors"

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Plus, Check, X, Pencil, Trash2, Loader2, ExternalLink } from 'lucide-react';
 import { AVAILABILITY_STATUS_LABELS, formatINR, calculateDiscountPercentage } from '@digitek/shared';
+import { adminApiUrl, publicSiteUrl } from '@/lib/utils';
 
 interface ProductItem {
   _id: string;
@@ -31,7 +32,7 @@ export default function ProductsAdminPage() {
   async function loadProducts() {
     try {
       setLoading(true);
-      const res = await fetch('/api/admin/products');
+      const res = await fetch(adminApiUrl('/api/admin/products'));
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to load products');
       setProducts(data);
@@ -55,7 +56,7 @@ export default function ProductsAdminPage() {
     setError('');
 
     try {
-      const res = await fetch(`/api/admin/products/${id}`, {
+      const res = await fetch(adminApiUrl(`/api/admin/products/${id}`), {
         method: 'DELETE',
       });
       const data = await res.json();
@@ -255,7 +256,7 @@ export default function ProductsAdminPage() {
                           </Link>
 
                           <a
-                            href={`http://localhost:3000/products/${product.slug}`}
+                            href={publicSiteUrl(`/products/${product.slug}`)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-500 hover:text-zinc-800 bg-white hover:bg-zinc-100 border border-zinc-200 px-2 py-1 rounded-md transition-colors shadow-2xs"

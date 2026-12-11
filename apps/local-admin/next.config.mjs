@@ -1,5 +1,17 @@
 /** @type {import('next').NextConfig} */
+const isVercel = process.env.VERCEL === '1';
+const adminBasePath =
+  process.env.NEXT_PUBLIC_ADMIN_BASE_PATH !== undefined
+    ? process.env.NEXT_PUBLIC_ADMIN_BASE_PATH
+    : isVercel
+      ? '/admin'
+      : '';
+
 const nextConfig = {
+  ...(adminBasePath ? { basePath: adminBasePath } : {}),
+  env: {
+    NEXT_PUBLIC_ADMIN_BASE_PATH: adminBasePath,
+  },
   transpilePackages: ['@digitek/shared', '@digitek/database'],
   serverExternalPackages: ['mongoose', 'bcryptjs'],
   images: {

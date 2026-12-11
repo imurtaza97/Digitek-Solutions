@@ -16,6 +16,7 @@ import {
   LogOut,
   Users,
 } from 'lucide-react';
+import { adminApiUrl, publicSiteUrl } from '@/lib/utils';
 
 const NAV_ITEMS = [
   { label: 'Overview', href: '/dashboard', icon: LayoutDashboard },
@@ -41,7 +42,7 @@ export function AdminSidebar({
 
   async function handleLogout() {
     try {
-      await fetch('/api/auth/logout', { method: 'POST' });
+      await fetch(adminApiUrl('/api/auth/logout'), { method: 'POST' });
       router.push('/login');
       router.refresh();
     } catch (e) {
@@ -101,7 +102,7 @@ export function AdminSidebar({
       {/* Footer Area: User & Actions */}
       <div className="p-3 border-t border-zinc-200/80 space-y-2">
         <a
-          href="http://localhost:3000"
+          href={publicSiteUrl()}
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center justify-between w-full px-3 py-2 rounded-lg text-xs font-medium text-zinc-600 hover:text-zinc-950 hover:bg-zinc-200/60 transition-colors"

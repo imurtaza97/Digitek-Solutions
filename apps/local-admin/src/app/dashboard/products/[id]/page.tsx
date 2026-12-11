@@ -4,6 +4,7 @@ import React, { useState, useEffect, use } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Plus, Trash2, Loader2, Save } from 'lucide-react';
+import { adminApiUrl } from '@/lib/utils';
 
 interface CategoryOption {
   _id: string;
@@ -56,8 +57,8 @@ export default function EditProductPage({ params }: PageProps) {
       try {
         setLoading(true);
         const [catRes, prodRes] = await Promise.all([
-          fetch('/api/admin/categories'),
-          fetch(`/api/admin/products/${id}`),
+          fetch(adminApiUrl('/api/admin/categories')),
+          fetch(adminApiUrl(`/api/admin/products/${id}`)),
         ]);
 
         const catData = await catRes.json();
@@ -208,7 +209,7 @@ export default function EditProductPage({ params }: PageProps) {
         specifications: formData.specifications.filter((s) => s.key && s.value),
       };
 
-      const res = await fetch(`/api/admin/products/${id}`, {
+      const res = await fetch(adminApiUrl(`/api/admin/products/${id}`), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -235,7 +236,7 @@ export default function EditProductPage({ params }: PageProps) {
 
     setDeleting(true);
     try {
-      const res = await fetch(`/api/admin/products/${id}`, {
+      const res = await fetch(adminApiUrl(`/api/admin/products/${id}`), {
         method: 'DELETE',
       });
       const data = await res.json();

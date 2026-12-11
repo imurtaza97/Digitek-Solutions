@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Plus, Trash2, Loader2, Save } from 'lucide-react';
+import { adminApiUrl } from '@/lib/utils';
 
 interface CategoryOption {
   _id: string;
@@ -47,7 +48,7 @@ export default function NewProductPage() {
   useEffect(() => {
     async function loadCategories() {
       try {
-        const res = await fetch('/api/admin/categories');
+        const res = await fetch(adminApiUrl('/api/admin/categories'));
         const data = await res.json();
         const productCats = data.filter((c: { type: string }) => c.type === 'PRODUCT');
         setCategories(productCats);
@@ -158,7 +159,7 @@ export default function NewProductPage() {
         specifications: formData.specifications.filter((s) => s.key && s.value),
       };
 
-      const res = await fetch('/api/admin/products', {
+      const res = await fetch(adminApiUrl('/api/admin/products'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

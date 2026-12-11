@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Plus, Check, X, Star, MapPin, Pencil, Trash2, Loader2, ExternalLink } from 'lucide-react';
+import { adminApiUrl, publicSiteUrl } from '@/lib/utils';
 
 interface ProjectItem {
   _id: string;
@@ -26,7 +27,7 @@ export default function ProjectsAdminPage() {
   async function loadProjects() {
     try {
       setLoading(true);
-      const res = await fetch('/api/admin/projects');
+      const res = await fetch(adminApiUrl('/api/admin/projects'));
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to load projects');
       setProjects(data);
@@ -50,7 +51,7 @@ export default function ProjectsAdminPage() {
     setError('');
 
     try {
-      const res = await fetch(`/api/admin/projects/${id}`, {
+      const res = await fetch(adminApiUrl(`/api/admin/projects/${id}`), {
         method: 'DELETE',
       });
       const data = await res.json();
@@ -208,7 +209,7 @@ export default function ProjectsAdminPage() {
                           </Link>
 
                           <a
-                            href={`http://localhost:3000/projects/${project.slug}`}
+                            href={publicSiteUrl(`/projects/${project.slug}`)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-500 hover:text-zinc-800 bg-white hover:bg-zinc-100 border border-zinc-200 px-2 py-1 rounded-md transition-colors shadow-2xs"

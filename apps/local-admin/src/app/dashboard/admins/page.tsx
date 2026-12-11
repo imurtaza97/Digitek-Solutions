@@ -17,6 +17,7 @@ import {
   X,
   Calendar,
 } from 'lucide-react';
+import { adminApiUrl } from '@/lib/utils';
 
 interface CreatorRef {
   _id: string;
@@ -59,7 +60,7 @@ export default function AdminsAdminPage() {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch('/api/admin/admins');
+      const res = await fetch(adminApiUrl('/api/admin/admins'));
       const data = await res.json();
       if (!res.ok) {
         throw new Error(data.error || 'Failed to load administrators');
@@ -99,7 +100,7 @@ export default function AdminsAdminPage() {
     setModalError('');
 
     try {
-      const res = await fetch('/api/admin/admins', {
+      const res = await fetch(adminApiUrl('/api/admin/admins'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

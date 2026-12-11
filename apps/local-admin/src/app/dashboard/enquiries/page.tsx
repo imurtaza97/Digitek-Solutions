@@ -12,6 +12,7 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import { IEnquiry, generateWhatsAppLink } from '@digitek/shared';
+import { adminApiUrl } from '@/lib/utils';
 
 export default function EnquiriesAdminPage() {
   const [enquiries, setEnquiries] = useState<IEnquiry[]>([]);
@@ -20,7 +21,7 @@ export default function EnquiriesAdminPage() {
 
   async function loadEnquiries() {
     try {
-      const res = await fetch('/api/admin/enquiries');
+      const res = await fetch(adminApiUrl('/api/admin/enquiries'));
       const data = await res.json();
       setEnquiries(data);
     } catch (e) {
@@ -36,7 +37,7 @@ export default function EnquiriesAdminPage() {
 
   async function handleStatusChange(id: string, newStatus: string) {
     try {
-      await fetch('/api/admin/enquiries', {
+      await fetch(adminApiUrl('/api/admin/enquiries'), {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id, status: newStatus }),

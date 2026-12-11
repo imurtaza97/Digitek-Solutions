@@ -15,6 +15,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { TechGridBackground } from '@/components/TechGridBackground';
+import { adminApiUrl, publicSiteUrl } from '@/lib/utils';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -30,7 +31,7 @@ export default function LoginPage() {
     setError('');
 
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await fetch(adminApiUrl('/api/auth/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
@@ -173,7 +174,7 @@ export default function LoginPage() {
         {/* Footer Links & Status Footnote */}
         <div className="mt-5 text-center flex flex-col items-center gap-2 text-xs text-zinc-500">
           <a
-            href="http://localhost:3000"
+            href={publicSiteUrl()}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-zinc-600 hover:text-zinc-950 transition-colors text-xs font-medium mt-0.5"

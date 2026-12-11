@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Loader2, Save } from 'lucide-react';
+import { adminApiUrl } from '@/lib/utils';
 
 interface CategoryOption {
   _id: string;
@@ -38,7 +39,7 @@ export default function NewProjectPage() {
   useEffect(() => {
     async function loadCategories() {
       try {
-        const res = await fetch('/api/admin/categories');
+        const res = await fetch(adminApiUrl('/api/admin/categories'));
         const data = await res.json();
         const serviceCats = data.filter((c: { type: string }) => c.type === 'SERVICE');
         setCategories(serviceCats);
@@ -92,7 +93,7 @@ export default function NewProjectPage() {
         isPublished: formData.isPublished,
       };
 
-      const res = await fetch('/api/admin/projects', {
+      const res = await fetch(adminApiUrl('/api/admin/projects'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

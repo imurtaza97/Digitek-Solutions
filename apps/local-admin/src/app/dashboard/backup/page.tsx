@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Download, Database, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { adminApiUrl } from '@/lib/utils';
 
 export default function BackupAdminPage() {
   const [downloading, setDownloading] = useState(false);
@@ -12,7 +13,7 @@ export default function BackupAdminPage() {
     setDownloaded(false);
 
     try {
-      window.location.href = '/api/admin/backup';
+      window.location.href = adminApiUrl('/api/admin/backup');
       setDownloaded(true);
     } catch (e) {
       console.error(e);

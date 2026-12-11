@@ -21,7 +21,9 @@ export async function requireAuth() {
 
 export async function triggerRevalidation(tags?: string[], paths?: string[]) {
   try {
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+    const siteUrl =
+      process.env.NEXT_PUBLIC_SITE_URL ||
+      (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000');
     const secret = process.env.REVALIDATION_SECRET_TOKEN;
 
     if (!secret) {

@@ -1,14 +1,27 @@
 {
-    "$schema": "https://openapi.vercel.sh/vercel.json",
-    "services": {
-        "local-admin": {
-            "root": "apps/local-admin",
-            "framework": "nextjs"
-        },
-        "public-web": {
-            "root": "apps/public-web",
-            "framework": "nextjs"
-        }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "local-admin": {
+      "root": "apps/local-admin",
+      "framework": "nextjs"
     },
-    "rewrites": []
+    "public-web": {
+      "root": "apps/public-web",
+      "framework": "nextjs"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": { "service": "local-admin" }
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": { "service": "local-admin" }
+    },
+    {
+      "source": "/(.*)",
+      "destination": { "service": "public-web" }
+    }
+  ]
 }

@@ -4,6 +4,7 @@ import React, { useState, useEffect, use } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Loader2, Save, Trash2, Eye } from 'lucide-react';
+import { adminApiUrl, publicSiteUrl } from '@/lib/utils';
 
 interface CategoryOption {
   _id: string;
@@ -46,8 +47,8 @@ export default function EditServicePage({ params }: PageProps) {
       try {
         setLoading(true);
         const [catRes, serviceRes] = await Promise.all([
-          fetch('/api/admin/categories'),
-          fetch(`/api/admin/services/${id}`),
+          fetch(adminApiUrl('/api/admin/categories')),
+          fetch(adminApiUrl(`/api/admin/services/${id}`)),
         ]);
 
         const catData = await catRes.json();
@@ -106,7 +107,7 @@ export default function EditServicePage({ params }: PageProps) {
     setError('');
 
     try {
-      const res = await fetch(`/api/admin/services/${id}`, {
+      const res = await fetch(adminApiUrl(`/api/admin/services/${id}`), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
@@ -133,7 +134,7 @@ export default function EditServicePage({ params }: PageProps) {
 
     setDeleting(true);
     try {
-      const res = await fetch(`/api/admin/services/${id}`, {
+      const res = await fetch(adminApiUrl(`/api/admin/services/${id}`), {
         method: 'DELETE',
       });
 
@@ -180,7 +181,7 @@ export default function EditServicePage({ params }: PageProps) {
         <div className="flex items-center gap-2">
           {formData.slug && (
             <a
-              href={`http://localhost:3000/services/${formData.slug}`}
+              href={publicSiteUrl(`/services/${formData.slug}`)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 bg-white hover:bg-zinc-100 border border-zinc-200 text-zinc-700 text-xs font-semibold px-3 py-2 rounded-lg shadow-2xs transition-colors"

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Loader2, Save, CheckCircle2 } from 'lucide-react';
 import { IBusinessSettings, DEFAULT_BUSINESS_SETTINGS } from '@digitek/shared';
+import { adminApiUrl } from '@/lib/utils';
 
 export default function SettingsAdminPage() {
   const [formData, setFormData] = useState<IBusinessSettings>(
@@ -16,7 +17,7 @@ export default function SettingsAdminPage() {
   useEffect(() => {
     async function loadSettings() {
       try {
-        const res = await fetch('/api/admin/settings');
+        const res = await fetch(adminApiUrl('/api/admin/settings'));
         const data = await res.json();
         if (data) {
           setFormData(data);
@@ -37,7 +38,7 @@ export default function SettingsAdminPage() {
     setError('');
 
     try {
-      const res = await fetch('/api/admin/settings', {
+      const res = await fetch(adminApiUrl('/api/admin/settings'), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
