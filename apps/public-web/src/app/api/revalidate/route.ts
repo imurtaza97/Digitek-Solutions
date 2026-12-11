@@ -4,7 +4,14 @@ import { revalidatePath, revalidateTag } from 'next/cache';
 export async function POST(req: NextRequest) {
   try {
     const authHeader = req.headers.get('authorization');
-    const secret = process.env.REVALIDATION_SECRET_TOKEN || 'local_revalidation_secret_key_123';
+    const secret = process.env.REVALIDATION_SECRET_TOKEN;
+
+    if (!secret) {
+      return NextResponse.json(
+        { error: 'Revalidation token is not configured on the server' },
+        { status: 500 }
+      );
+    }
 
     if (!authHeader || authHeader !== `Bearer ${secret}`) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
