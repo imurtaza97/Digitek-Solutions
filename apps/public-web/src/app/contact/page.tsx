@@ -24,7 +24,7 @@ export default async function ContactPage() {
   const settings = await getBusinessSettings();
 
   const whatsappUrl = generateWhatsAppLink(
-    settings.whatsappNumber || '917984348018',
+    settings.whatsappNumber,
     'Hello Digitek Solutions, I have an enquiry regarding your products/services.'
   );
 
@@ -70,9 +70,9 @@ export default async function ContactPage() {
                 <div>
                   <span className="font-semibold text-zinc-950 block">Address</span>
                   <p className="text-zinc-600 mt-0.5">
-                    {settings.address?.street || 'Station Road, Near Bus Stand'},{' '}
-                    {settings.address?.city || 'Viramgam'},{' '}
-                    {settings.address?.state || 'Gujarat'} {settings.address?.postalCode || '382150'}
+                    {settings.address?.street},{' '}
+                    {settings.address?.city},{' '}
+                    {settings.address?.state} {settings.address?.postalCode}
                   </p>
                   <a
                     href="https://maps.google.com/?q=Viramgam+Gujarat"
@@ -93,10 +93,10 @@ export default async function ContactPage() {
                 <div>
                   <span className="font-semibold text-zinc-950 block">Phone Support</span>
                   <a
-                    href={`tel:${settings.phonePrimary || '+917984348018'}`}
+                    href={`tel:${settings.phonePrimary}`}
                     className="text-zinc-600 hover:text-zinc-950 transition-colors mt-0.5 block"
                   >
-                    {settings.phonePrimary || '+91 79843 48018'}
+                    {settings.phonePrimary}
                   </a>
                 </div>
               </div>
@@ -125,10 +125,10 @@ export default async function ContactPage() {
                 <div>
                   <span className="font-semibold text-zinc-950 block">Email Address</span>
                   <a
-                    href={`mailto:${settings.emailPrimary || 'info@digiteksolutions.in'}`}
+                    href={`mailto:${settings.emailPrimary}`}
                     className="text-zinc-600 hover:text-zinc-950 transition-colors mt-0.5 block"
                   >
-                    {settings.emailPrimary || 'info@digiteksolutions.in'}
+                    {settings.emailPrimary}
                   </a>
                 </div>
               </div>
@@ -160,7 +160,7 @@ export default async function ContactPage() {
               Visit Our Store & Service Center
             </h2>
             <p className="text-zinc-600 text-sm mt-1">
-              Conveniently located at {settings.address?.street || 'Station Road, Near Bus Stand'}, {settings.address?.city || 'Viramgam'}, {settings.address?.state || 'Gujarat'}.
+              Conveniently located at {settings.address?.street}, {settings.address?.city}, {settings.address?.state}.
             </p>
           </div>
           <div>

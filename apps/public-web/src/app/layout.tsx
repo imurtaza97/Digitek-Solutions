@@ -53,7 +53,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${iceland.variable}`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${iceland.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           type="application/ld+json"
@@ -98,7 +102,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col font-sans bg-white text-zinc-950">
+      <body
+        className="min-h-screen flex flex-col font-sans bg-white text-zinc-950"
+        suppressHydrationWarning
+      >
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

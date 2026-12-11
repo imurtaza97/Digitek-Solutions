@@ -25,9 +25,16 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <html lang="en" className={`${inter.variable} ${iceland.variable} ${inter.className}`}>
-      <body className="min-h-screen bg-zinc-50 text-zinc-950 flex flex-col font-sans">
+    return (
+    <html
+      lang="en"
+      className={`${inter.variable} ${iceland.variable} ${inter.className}`}
+      suppressHydrationWarning
+    >
+      <body
+        className="min-h-screen bg-zinc-50 text-zinc-950 flex flex-col font-sans"
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>
